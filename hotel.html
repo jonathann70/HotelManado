@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelManado — Daftar Hotel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Hotel<span>Manado</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="about.html">Tentang</a></li>
+    <li><a href="peta.html">Peta</a></li>
+    <li><a href="hotel.html" class="aktif">Hotel</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="wisata.html">Wisata</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div style="background:linear-gradient(135deg,#004E57,#006D77);padding:120px 0 60px;text-align:center">
+  <div class="section-tag" style="color:var(--emas-muda)">Direktori Hotel</div>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);color:white;margin-top:8px">Semua Hotel di Manado</h1>
+</div>
+
+<section class="section-pad bg-abu">
+  <div class="container">
+
+    <!-- Filter dan Pencarian -->
+    <div class="filter-bar">
+      <div class="filter-cari">
+        <i class="fas fa-search"></i>
+        <input type="text" id="cari" placeholder="Cari nama hotel…" oninput="filter()" />
+      </div>
+      <div class="filter-tombol">
+        <button class="tbtn aktif" onclick="atur('all',this)">Semua</button>
+        <button class="tbtn" onclick="atur('bintang5',this)">⭐ Bintang 5</button>
+        <button class="tbtn" onclick="atur('bintang4',this)">⭐ Bintang 4</button>
+        <button class="tbtn" onclick="atur('resort',this)">🌴 Resort</button>
+      </div>
+    </div>
+
+    <!-- Grid kartu hotel -->
+    <div class="hotel-grid" id="hotel-grid"></div>
+  </div>
+</section>
+
+<!-- Modal detail hotel -->
+<div id="modal">
+  <div class="modal-kotak">
+    <img class="modal-foto" id="modal-foto" src="" alt="" />
+    <div class="modal-isi">
+      <div class="modal-atas">
+        <div class="modal-judul" id="modal-judul"></div>
+        <button class="modal-tutup" onclick="tutupModal()">✕</button>
+      </div>
+      <div class="modal-info" id="modal-info"></div>
+      <p class="modal-deskripsi" id="modal-desk"></p>
+      <div class="modal-fasilitas-label">Fasilitas Tersedia</div>
+      <div class="modal-fasilitas" id="modal-fas"></div>
+      <div class="modal-aksi">
+        <button class="modal-btn-utama" onclick="window.location.href='peta.html'">
+          <i class="fas fa-map-marker-alt"></i> Lihat di Peta
+        </button>
+        <button class="modal-btn-tutup" onclick="tutupModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Hotel<span>Manado</span></div>
+        <p class="footer-desk">Platform informasi hotel di Kota Manado.</p>
+      </div>
+      <div class="footer-col"><h4>Halaman</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+          <li><a href="peta.html">Peta</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Lainnya</h4>
+        <ul class="footer-list">
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="wisata.html">Wisata</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bawah"><span>© 2025 HotelManado.</span></div>
+  </div>
+</footer>
+<button id="ke-atas"><i class="fas fa-chevron-up"></i></button>
+<div id="toast"></div>
+
+<script>
+// =====================================================
+// DATA HOTEL LENGKAP
+// =====================================================
+const hotels = [
+  { id:1, nama:"Swiss-Belhotel Maleosan Manado", kat:"bintang5", rating:4.8, ulasan:9048, alamat:"Jl. Jend Sudirman No.85-87, Wenang", harga:"Rp 650.000", foto:"https://www.indonesia.travel/contentassets/e5a3d65817fa4204886cef771f314050/swiss-belhotel-maleosan-manado.jpeg", fasilitas:["WiFi Gratis","Kolam Renang","Spa","Restoran","Gym","Ballroom"], desk:"Hotel bintang 5 bergaya klasik Swiss di jantung kota Manado. Kamar mewah dengan bathtub, restoran menu Minahasa, dan fasilitas lengkap.", badge:"Top Rated", unggulan:true, tel:"+62 811-4551-488" },
+  { id:2, nama:"Aston Manado Hotel",             kat:"bintang5", rating:4.7, ulasan:4760, alamat:"Jl. Jend Sudirman No.128, Wenang", harga:"Rp 550.000", foto:"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/b4/1c/7c/caption.jpg?w=1200&h=-1&s=1", fasilitas:["WiFi Gratis","Gym","Restoran","Spa","Bar","Ruang Meeting"], desk:"Terletak di pusat kota Manado yang strategis. Kenyamanan premium dengan akses mudah ke pusat perbelanjaan dan destinasi wisata.", badge:"Bintang 5", unggulan:true, tel:"+62 431 8888989" },
+  { id:3, nama:"Four Points by Sheraton",        kat:"bintang5", rating:4.6, ulasan:7013, alamat:"Jl. Piere Tendean, Sario",          harga:"Rp 700.000", foto:"https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-mobile/tix-hotel/images-web/2020/11/16/fc9a07ec-881a-4ab0-ba64-edead6bbbcd6-1605493499554-def79cdf03c345045ef212006121b8a4.jpg", fasilitas:["WiFi Gratis","Kolam Renang","Restoran","Bar","Gym","Spa"], desk:"Hotel internasional Marriott di tepi teluk Manado. Kamar nyaman, pelayanan ramah dan profesional.", badge:"International", unggulan:false, tel:"+62 431 8803999" },
+  { id:4, nama:"Novotel Manado Golf Resort",     kat:"resort",   rating:4.7, ulasan:6315, alamat:"Jl. A.A. Maramis, Mapanget",        harga:"Rp 600.000", foto:"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/01/fb/25/hotel-building.jpg?w=900&h=-1&s=1", fasilitas:["Golf Course","Kolam Renang","Convention Center","Gym","Spa"], desk:"Resort bintang 5 dengan lapangan golf 18-hole dan convention center besar. Dekat Bandara Sam Ratulangi.", badge:"Golf Resort", unggulan:true, tel:"+62 431 818889" },
+  { id:5, nama:"Sintesa Peninsula Hotel",        kat:"bintang4", rating:4.5, ulasan:3575, alamat:"Jl. Jend Sudirman, Wenang",         harga:"Rp 450.000", foto:"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/ee/54/82/sintesa-peninsula-hotel.jpg?w=900&h=500&s=1", fasilitas:["WiFi Gratis","Restoran","Bar","Ruang Meeting","Ballroom"], desk:"Hotel bintang 4 di pusat kota Manado. Lokasi strategis dekat pusat perbelanjaan dan objek wisata.", badge:"Bintang 4", unggulan:false, tel:"+62 431 855008" },
+  { id:6, nama:"Lion Hotel & Plaza Manado",      kat:"bintang4", rating:4.0, ulasan:2003, alamat:"Jl. Piere Tendean No.19",           harga:"Rp 380.000", foto:"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/ab/93/2c/front-builing-at-lion.jpg?w=900&h=500&s=1", fasilitas:["WiFi Gratis","Restoran","Pusat Belanja","Bar","Parkir"], desk:"Hotel terintegrasi dengan pusat perbelanjaan di kawasan Piere Tendean yang ramai.", badge:"City Center", unggulan:false, tel:"+62 431 8883333" },
+  { id:7, nama:"The Sentra Manado",              kat:"bintang5", rating:4.9, ulasan:5103, alamat:"Jl. Ir. Soekarno, Maumbi",          harga:"Rp 580.000", foto:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/417684096.jpg?k=73e62e1317edd18868deb3c79bd339f72da25e2d6f3fb93dfa77d34119d78e11&o=", fasilitas:["WiFi Gratis","Kolam Renang","Restoran","Spa","Gym","Shuttle"], desk:"Hotel bintang 5 terbaru di Minahasa Utara. Fasilitas modern, interior elegan, pelayanan luar biasa.", badge:"Best Rated", unggulan:true, tel:"+62 431 7290488" },
+  { id:8, nama:"Uma Villa Manado",               kat:"resort",   rating:4.5, ulasan:45,   alamat:"Jl. Ring Road, Maumbi",             harga:"Rp 420.000", foto:"https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/495483873.jpg?k=226e8bfb7ea95bf5ebc80fada01d62cff5d0f401973de6b8da4124d6ab126be3&o=", fasilitas:["WiFi Gratis","ATV","Flying Fox","High Rope","Restoran"], desk:"Villa resort dengan pemandangan alam pegunungan. Kamar alami dan sejuk dengan fasilitas petualangan.", badge:"Eco Resort", unggulan:false, tel:null }
+];
+
+// =====================================================
+// VARIABEL STATUS — menyimpan kondisi filter saat ini
+// =====================================================
+let filterAktif = 'all';
+
+// Ambil parameter ?cari= dari URL (dari halaman beranda)
+const params = new URLSearchParams(window.location.search);
+if (params.get('cari')) document.getElementById('cari').value = params.get('cari');
+
+// =====================================================
+// FUNGSI TAMPIL KARTU — membuat HTML kartu hotel
+// =====================================================
+function tampilHotel() {
+  const grid = document.getElementById('hotel-grid');
+  const q    = document.getElementById('cari').value.toLowerCase();
+
+  // Filter berdasarkan kategori dan kata kunci
+  const hasil = hotels.filter(h => {
+    const cocokKat  = filterAktif === 'all' || h.kat === filterAktif;
+    const cocokCari = h.nama.toLowerCase().includes(q) || h.alamat.toLowerCase().includes(q);
+    return cocokKat && cocokCari;
+  });
+
+  // Jika tidak ada hasil
+  if (!hasil.length) {
+    grid.innerHTML = `<div class="kosong"><i class="fas fa-search"></i><strong>Hotel tidak ditemukan</strong><br>Coba ubah filter atau kata kunci.</div>`;
+    return;
+  }
+
+  // Buat HTML kartu untuk setiap hotel
+  grid.innerHTML = hasil.map(h => `
+    <div class="kartu" onclick="bukaModal(${h.id})">
+      <div class="kartu-foto">
+        <img src="${h.foto}" alt="${h.nama}" loading="lazy" />
+        <span class="kartu-badge ${h.unggulan ? 'unggulan' : ''}">${h.badge}</span>
+        <button class="kartu-fav" onclick="favToggle(event,this)"><i class="far fa-heart"></i></button>
+      </div>
+      <div class="kartu-isi">
+        <div class="kartu-atas">
+          <div class="kartu-nama">${h.nama}</div>
+          <div class="kartu-rating"><i class="fas fa-star"></i><span>${h.rating}</span></div>
+        </div>
+        <div class="kartu-alamat"><i class="fas fa-map-marker-alt"></i>${h.alamat}</div>
+        <div class="kartu-fasilitas">
+          ${h.fasilitas.slice(0,3).map(f => `<span class="chip">${f}</span>`).join('')}
+          ${h.fasilitas.length > 3 ? `<span class="chip">+${h.fasilitas.length-3}</span>` : ''}
+        </div>
+        <div class="kartu-bawah">
+          <div class="kartu-harga">${h.harga} <span>/malam</span></div>
+          <button class="kartu-btn">Detail →</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// =====================================================
+// FUNGSI FILTER — dijalankan saat tombol filter diklik
+// =====================================================
+function filter() { tampilHotel(); }
+function atur(kat, btn) {
+  filterAktif = kat;
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('aktif'));
+  btn.classList.add('aktif');
+  tampilHotel();
+}
+
+// =====================================================
+// FUNGSI FAVORIT — toggle ikon hati
+// =====================================================
+function favToggle(e, btn) {
+  e.stopPropagation(); // cegah modal terbuka
+  btn.classList.toggle('aktif');
+  btn.querySelector('i').classList.toggle('far');
+  btn.querySelector('i').classList.toggle('fas');
+  tampilToast(btn.classList.contains('aktif') ? '❤️ Ditambahkan ke favorit' : '🤍 Dihapus dari favorit');
+}
+
+// =====================================================
+// FUNGSI MODAL — buka dan tutup detail hotel
+// =====================================================
+function bukaModal(id) {
+  const h = hotels.find(x => x.id === id);
+  document.getElementById('modal-foto').src    = h.foto;
+  document.getElementById('modal-judul').textContent = h.nama;
+  document.getElementById('modal-desk').textContent  = h.desk;
+  document.getElementById('modal-info').innerHTML = `
+    <div class="modal-info-item"><i class="fas fa-star"></i> ${h.rating} (${h.ulasan.toLocaleString()} ulasan)</div>
+    <div class="modal-info-item"><i class="fas fa-map-marker-alt"></i> ${h.alamat}</div>
+    <div class="modal-info-item"><i class="fas fa-tag"></i> ${h.harga}/malam</div>
+    ${h.tel ? `<div class="modal-info-item"><i class="fas fa-phone"></i> ${h.tel}</div>` : ''}`;
+  document.getElementById('modal-fas').innerHTML =
+    h.fasilitas.map(f => `<span class="modal-chip"><i class="fas fa-check"></i>${f}</span>`).join('');
+  document.getElementById('modal').classList.add('buka');
+  document.body.style.overflow = 'hidden';
+}
+function tutupModal() {
+  document.getElementById('modal').classList.remove('buka');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) tutupModal();
+});
+
+// =====================================================
+// FUNGSI TOAST — notifikasi kecil di pojok layar
+// =====================================================
+function tampilToast(pesan) {
+  const t = document.getElementById('toast');
+  t.textContent = pesan;
+  t.classList.add('tampil');
+  setTimeout(() => t.classList.remove('tampil'), 3000);
+}
+
+// Jalankan saat halaman selesai dimuat
+tampilHotel();
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('buka'));
+window.addEventListener('scroll', () => document.getElementById('ke-atas').classList.toggle('tampil', window.scrollY > 300));
+document.getElementById('ke-atas').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+</script>
+</body>
+</html>

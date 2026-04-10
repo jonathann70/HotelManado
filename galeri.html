@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelManado — Galeri</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Hotel<span>Manado</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="about.html">Tentang</a></li>
+    <li><a href="peta.html">Peta</a></li>
+    <li><a href="hotel.html">Hotel</a></li>
+    <li><a href="galeri.html" class="aktif">Galeri</a></li>
+    <li><a href="wisata.html">Wisata</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div style="background:var(--gelap);padding:120px 0 60px;text-align:center">
+  <div class="section-tag" style="color:var(--emas-muda)">Galeri Foto</div>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);color:white;margin-top:8px">Keindahan <span style="color:var(--emas)">Manado</span></h1>
+  <p style="color:rgba(255,255,255,0.6);margin-top:10px">Klik foto untuk memperbesar</p>
+</div>
+
+<section class="section-pad bg-gelap">
+  <div class="container">
+    <div class="galeri-grid" id="galeri-grid"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="lb-tutup" onclick="tutupLb()">✕</button>
+  <button class="lb-nav lb-kiri" onclick="navLb(-1)"><i class="fas fa-chevron-left"></i></button>
+  <img class="lb-gambar" id="lb-gambar" src="" alt="" />
+  <button class="lb-nav lb-kanan" onclick="navLb(1)"><i class="fas fa-chevron-right"></i></button>
+  <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Hotel<span>Manado</span></div>
+        <p class="footer-desk">Platform informasi hotel di Kota Manado.</p>
+      </div>
+      <div class="footer-col"><h4>Halaman</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Lainnya</h4>
+        <ul class="footer-list">
+          <li><a href="wisata.html">Wisata</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bawah"><span>© 2025 HotelManado.</span></div>
+  </div>
+</footer>
+<button id="ke-atas"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+// =====================================================
+// DATA GALERI — Array berisi URL foto dan keterangannya
+// =====================================================
+const galeri = [
+  { src:"https://lirp.cdn-website.com/1074ee8b/dms3rep/multi/opt/swiss-belhotel-maleosan-manado-lobby-2-1920w.jpg", ket:"Hotel Mewah Manado" },
+  { src:"https://traverse.id/wp-content/uploads/2020/01/Bunaken-www.traverse.id_.jpg", ket:"Taman Nasional Bunaken" },
+  { src:"https://images.trvl-media.com/lodging/18000000/17720000/17713900/17713886/cb1f1877.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", ket:"Kamar Hotel Bintang 5" },
+  { src:"https://images.trvl-media.com/lodging/85000000/84110000/84102600/84102593/c668c1d7.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", ket:"Kolam Renang Hotel" },
+  { src:"https://zjglidcehtsqqqhbdxyp.supabase.co/storage/v1/object/public/atourin/images/destination/minahasa/pantai-paal-profile1645808100.jpeg?x-image-process=image/resize,p_100,limit_1/imageslim", ket:"Pantai Manado" },
+  { src:"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/55/98/89/the-sentra-hotel-manado.jpg?w=900&h=500&s=1", ket:"Lobi Hotel Mewah" },
+  { src:"https://kawanuaemeraldcity.com/uploads/cache/experiences/3/novotel-7-min-7-1200.jpg", ket:"Resort Kolam Renang" },
+  { src:"https://q-xx.bstatic.com/xdata/images/hotel/max500/495478363.jpg?k=d61a701d827c063e543ee5fdec8e547dd50020f07a00cf43366a68cdbfe78b33&o=", ket:"Villa Alam Manado" },
+  { src:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/657808257.jpg?k=5e3c2e39c538c6eb9efde81dbf4f08927670929e3abe6e01e21306a9d72ff13d&o=", ket:"Hotel Internasional" },
+  { src:"https://cache.marriott.com/content/dam/marriott-renditions/MDCFP/mdcfp-king-seaview-guestroom-2848-hor-clsc.jpg?output-quality=70&interpolation=progressive-bilinear&downsize=540px:*", ket:"Kamar Pemandangan Kota" },
+  { src:"https://merdeka17.id/wp-content/uploads/2023/06/linow.jpg", ket:"Wisata Alam Manado" },
+  { src:"https://detail73.com/wp-content/uploads/2024/12/IMG_20241228_224737.jpg", ket:"Suasana Kota Manado" }
+];
+
+let idxAktif = 0;
+
+// Render semua foto ke dalam grid
+document.getElementById('galeri-grid').innerHTML = galeri.map((g, i) => `
+  <div class="galeri-item" onclick="bukaLb(${i})">
+    <img src="${g.src}" alt="${g.ket}" loading="lazy" />
+    <div class="galeri-overlay"><span>${g.ket}</span></div>
+  </div>`).join('');
+
+// Buka lightbox saat foto diklik
+function bukaLb(i) {
+  idxAktif = i;
+  updateLb();
+  document.getElementById('lightbox').classList.add('buka');
+  document.body.style.overflow = 'hidden';
+}
+
+// Tutup lightbox
+function tutupLb() {
+  document.getElementById('lightbox').classList.remove('buka');
+  document.body.style.overflow = '';
+}
+
+// Navigasi kiri/kanan pada lightbox
+function navLb(arah) {
+  idxAktif = (idxAktif + arah + galeri.length) % galeri.length;
+  updateLb();
+}
+
+// Update gambar dan caption lightbox
+function updateLb() {
+  document.getElementById('lb-gambar').src = galeri[idxAktif].src;
+  document.getElementById('lb-caption').textContent = `${galeri[idxAktif].ket} (${idxAktif+1}/${galeri.length})`;
+}
+
+// Navigasi lightbox dengan keyboard
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('buka')) return;
+  if (e.key === 'ArrowLeft')  navLb(-1);
+  if (e.key === 'ArrowRight') navLb(1);
+  if (e.key === 'Escape')     tutupLb();
+});
+
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('buka'));
+window.addEventListener('scroll', () => document.getElementById('ke-atas').classList.toggle('tampil', window.scrollY > 300));
+document.getElementById('ke-atas').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+</script>
+</body>
+</html>

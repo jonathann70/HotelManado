@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelManado — Tentang</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Hotel<span>Manado</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="about.html" class="aktif">Tentang</a></li>
+    <li><a href="peta.html">Peta</a></li>
+    <li><a href="hotel.html">Hotel</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="wisata.html">Wisata</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HEADER HALAMAN -->
+<div style="background:linear-gradient(135deg,#004E57,#006D77);padding:120px 0 60px;text-align:center">
+  <div class="section-tag" style="color:var(--emas-muda)">Tentang Kami</div>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);color:white;margin-top:8px">Tentang HotelManado</h1>
+</div>
+
+<!-- KONTEN ABOUT -->
+<section class="section-pad bg-pasir">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=700&q=80" alt="Hotel Manado" loading="lazy" />
+        <div class="about-label">
+          <strong>Kota Manado</strong>
+          <span>Sulawesi Utara, Indonesia</span>
+        </div>
+      </div>
+      <div class="about-teks">
+        <div class="section-tag">Siapa Kami</div>
+        <h2>Panduan Lengkap Hotel di Manado</h2>
+        <p><strong>HotelManado</strong> adalah platform informasi digital yang menyajikan data persebaran hotel di Kota Manado, ibu kota Provinsi Sulawesi Utara. Website ini dibuat sebagai media edukasi dan panduan bagi wisatawan yang ingin berkunjung ke Manado.</p>
+        <p>Kami menyediakan peta interaktif, direktori hotel lengkap, galeri foto, serta informasi destinasi wisata sekitar Manado.</p>
+        <div class="about-fitur">
+          <div class="fitur-item"><i class="fas fa-check-circle"></i> Data Hotel Terverifikasi</div>
+          <div class="fitur-item"><i class="fas fa-check-circle"></i> Peta Interaktif Leaflet</div>
+          <div class="fitur-item"><i class="fas fa-check-circle"></i> Info Wisata Sekitar</div>
+          <div class="fitur-item"><i class="fas fa-check-circle"></i> Rating & Ulasan</div>
+          <div class="fitur-item"><i class="fas fa-check-circle"></i> Filter Pencarian</div>
+          <div class="fitur-item"><i class="fas fa-check-circle"></i> Galeri Foto Modern</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Hotel<span>Manado</span></div>
+        <p class="footer-desk">Platform informasi persebaran hotel di Kota Manado.</p>
+        <div class="footer-sosial">
+          <a href="#" class="sosial-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="sosial-btn"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="sosial-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Halaman</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Lainnya</h4>
+        <ul class="footer-list">
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="wisata.html">Wisata</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Wisata</h4>
+        <ul class="footer-list">
+          <li><a href="wisata.html">Bunaken</a></li>
+          <li><a href="wisata.html">Malalayang Beach</a></li>
+          <li><a href="wisata.html">Pantai Tatiala</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <span>© 2025 HotelManado.</span>
+      <span>Data dari <a href="#">Google Maps</a> & OpenStreetMap</span>
+    </div>
+  </div>
+</footer>
+<button id="ke-atas"><i class="fas fa-chevron-up"></i></button>
+<script>
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('buka'));
+window.addEventListener('scroll', () => document.getElementById('ke-atas').classList.toggle('tampil', window.scrollY > 300));
+document.getElementById('ke-atas').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+</script>
+</body>
+</html>

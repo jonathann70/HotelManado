@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelManado — Beranda</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Hotel<span>Manado</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="aktif">Beranda</a></li>
+    <li><a href="about.html">Tentang</a></li>
+    <li><a href="peta.html">Peta</a></li>
+    <li><a href="hotel.html">Hotel</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="wisata.html">Wisata</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-isi">
+    <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Sulawesi Utara, Indonesia</div>
+    <h1 class="hero-judul">
+      Temukan Hotel Terbaik
+      <span class="aksen">di Kota Manado</span>
+    </h1>
+    <p class="hero-sub">Jelajahi persebaran hotel berbintang di Manado — dari pesisir Teluk Manado hingga kawasan kota.</p>
+    <div class="hero-search">
+      <input type="text" id="hero-input" placeholder="Cari hotel…" autocomplete="off" />
+      <button onclick="cariHero()"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-angka">8+</div><div class="stat-label">Hotel Terdaftar</div></div>
+      <div class="stat-item"><div class="stat-angka">4.5★</div><div class="stat-label">Rating Rata-rata</div></div>
+      <div class="stat-item"><div class="stat-angka">6</div><div class="stat-label">Destinasi Wisata</div></div>
+      <div class="stat-item"><div class="stat-angka">24/7</div><div class="stat-label">Layanan Info</div></div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#EDF6F9"/>
+  </svg>
+</section>
+
+<!-- RINGKASAN FITUR -->
+<section class="section-pad bg-pasir">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Jelajahi Website</div>
+      <h2 class="section-title">Semua yang Anda Butuhkan <span>Ada di Sini</span></h2>
+      <p class="section-sub">Website ini menyediakan informasi lengkap tentang hotel dan wisata di Kota Manado.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:22px;">
+      <a href="about.html" style="text-decoration:none">
+        <div style="background:white;border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.07);transition:transform 0.3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+          <i class="fas fa-info-circle" style="font-size:2rem;color:#006D77;margin-bottom:14px;display:block"></i>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:6px">Tentang</strong>
+          <span style="color:#8892A0;font-size:0.83rem">Tentang website ini</span>
+        </div>
+      </a>
+      <a href="peta.html" style="text-decoration:none">
+        <div style="background:white;border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.07);transition:transform 0.3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+          <i class="fas fa-map" style="font-size:2rem;color:#006D77;margin-bottom:14px;display:block"></i>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:6px">Peta Hotel</strong>
+          <span style="color:#8892A0;font-size:0.83rem">Lokasi semua hotel</span>
+        </div>
+      </a>
+      <a href="hotel.html" style="text-decoration:none">
+        <div style="background:white;border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.07);transition:transform 0.3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+          <i class="fas fa-hotel" style="font-size:2rem;color:#006D77;margin-bottom:14px;display:block"></i>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:6px">Daftar Hotel</strong>
+          <span style="color:#8892A0;font-size:0.83rem">8 hotel tersedia</span>
+        </div>
+      </a>
+      <a href="galeri.html" style="text-decoration:none">
+        <div style="background:white;border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.07);transition:transform 0.3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+          <i class="fas fa-images" style="font-size:2rem;color:#006D77;margin-bottom:14px;display:block"></i>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:6px">Galeri</strong>
+          <span style="color:#8892A0;font-size:0.83rem">Foto-foto indah Manado</span>
+        </div>
+      </a>
+      <a href="wisata.html" style="text-decoration:none">
+        <div style="background:white;border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.07);transition:transform 0.3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+          <i class="fas fa-umbrella-beach" style="font-size:2rem;color:#006D77;margin-bottom:14px;display:block"></i>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:6px">Wisata</strong>
+          <span style="color:#8892A0;font-size:0.83rem">Destinasi sekitar Manado</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Hotel<span>Manado</span></div>
+        <p class="footer-desk">Platform informasi persebaran hotel di Kota Manado, Sulawesi Utara.</p>
+        <div class="footer-sosial">
+          <a href="#" class="sosial-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="sosial-btn"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="sosial-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Halaman</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="peta.html">Peta</a></li>
+          <li><a href="hotel.html">Hotel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Hotel</h4>
+        <ul class="footer-list">
+          <li><a href="hotel.html">Swiss-Belhotel</a></li>
+          <li><a href="hotel.html">Aston Manado</a></li>
+          <li><a href="hotel.html">Four Points</a></li>
+          <li><a href="hotel.html">Novotel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Wisata</h4>
+        <ul class="footer-list">
+          <li><a href="wisata.html">Bunaken</a></li>
+          <li><a href="wisata.html">Malalayang Beach</a></li>
+          <li><a href="wisata.html">Pantai Tatiala</a></li>
+          <li><a href="wisata.html">God Bless Park</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <span>© 2025 HotelManado. Dibuat dengan ❤ untuk Manado.</span>
+      <span>Data dari <a href="#">Google Maps</a> & OpenStreetMap</span>
+    </div>
+  </div>
+</footer>
+
+<button id="ke-atas"><i class="fas fa-chevron-up"></i></button>
+<div id="toast"></div>
+
+<script>
+// Hamburger menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('nav-links').classList.toggle('buka');
+});
+
+// Tombol kembali ke atas
+window.addEventListener('scroll', () => {
+  document.getElementById('ke-atas').classList.toggle('tampil', window.scrollY > 300);
+});
+document.getElementById('ke-atas').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Pencarian dari hero → pindah ke hotel.html
+function cariHero() {
+  const q = document.getElementById('hero-input').value.trim();
+  if (q) window.location.href = 'hotel.html?cari=' + encodeURIComponent(q);
+}
+document.getElementById('hero-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') cariHero();
+});
+</script>
+</body>
+</html>
